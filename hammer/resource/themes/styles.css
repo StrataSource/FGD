@@ -1,0 +1,33 @@
+/* 
+	QCSS style sheet, for theming Qt widgets.
+
+	Color values are substituted in, with names following the form
+	"--inactive-something", where inactive can alternatively be "active" or "disabled".
+
+	--XX-value-invalid
+	--XX-value-instance
+	--XX-value-builtin
+	--XX-window-text
+	--XX-button
+	--XX-light
+	--XX-midlight
+	--XX-dark
+	--XX-mid
+	--XX-text
+	--XX-bright-text
+	--XX-button-text
+	--XX-base
+	--XX-window
+	--XX-shadow
+	--XX-highlight
+	--XX-highlighted-text
+	--XX-link
+	--XX-link-visited
+	--XX-alternate-base
+	--XX-no-role
+	--XX-tooltip-base
+	--XX-tooltip-text
+	--XX-placeholder-text
+	--XX-accent
+
+*/
