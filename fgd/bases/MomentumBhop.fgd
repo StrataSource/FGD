@@ -1,0 +1,37 @@
+// Not based on Trigger because the bhop entities don't support filters
+@BaseClass base(BaseEntityBrush)
+	appliesto(MOMENTUM)
+= MomentumBhop
+	[
+	StartDisabled(boolean) : "Start Disabled?" : 0
+
+	linedivider_bhop(string) readonly : "----------------------------------------------------------------------------------------------------------"
+
+	ProgressTeleport(boolean) : "Teleport to Progress Trigger" : 1 : "When activated, the player will be teleported to their last touched trigger_momentum_progress."
+	target(target_destination) : "Remote Destination" : : "The entity specifying the point to which the player should be teleported (overrides progress teleport setting)."
+	UseDestinationAngles(boolean) : "Use Destination Angles" : 1 : "Snap the player's angles and velocity direction to the angles of the destination entity."
+	ResetVelocityOnTeleport(boolean) : "Reset Velocity on Teleport" : 0 : "Reset the player's velocity when teleported."
+	LandingLimit(integer) : "Landing Limit" : 0 : "The maximum amount of times the player is allowed to land on this. A limit of 0 allows unlimited landings/bhops. A limit of -1 uses gamemode-specific behavior emulating func_door blocks from the appropriate game. Only full groundings count toward this, not just touching from above."
+	TimeLimit(float) : "Time Limit" : 0.1 : "How long the player can stay on the bhop platform before they get teleported. If this is 0, then use sv_bhop_time_limit."
+
+	// Inputs
+	input Enable(void) : "Enable this entity."
+	input Disable(void) : "Disable this entity."
+	input Toggle(void) : "Toggles this entity between enabled and disabled states."
+	input TouchTest(void) : "Triggers either the OnTouching or OnNotTouching outputs for whether anything is touching this entity."
+	input StartTouch(void) : "Fires the OnStartTouch output."
+	input EndTouch(void) : "Fires the OnEndTouch output."
+	input ResetLandingCount(void) : "Reset the landing counter"
+
+	// Outputs
+	output OnStartTouch(void) : "Fired when an entity starts touching this."
+	output OnStartTouchAll(void) : "Fired when an entity starts touching this, and no other entities are touching it."
+	output OnEndTouch(void) : "Fired when an entity stops touching this."
+	output OnEndTouchAll(void) : "Fired when an entity stops touching this, and no other entities are touching it."
+	output OnTouching(void) : "Fired when the TouchTest input is called, and an entity is touching this. Does not call activators."
+	output OnNotTouching(void) : "Fired when the TouchTest input is called, and no entity is touching this. Does not call activators."
+	output OnJump(void) : "Fired when a player jumps on or inside of this."
+	output OnLand(void) : "Fired when a player lands on or inside of this."
+	output OnLandingLimitReached(void) : "Fired when the player leaves the ground after the landing limit is reached. The player will be teleported when they next land."
+	output OnActivate(void) : "Fired when the player would be teleported. Can be used for custom behavior instead of teleporting the player."
+	]

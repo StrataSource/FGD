@@ -1,6 +1,12 @@
-@SolidClass base(trigger_momentum_bhop)
+@SolidClass base(MomentumBhop)
 	appliesto(MOMENTUM)
 	line(255 255 0, targetname, target)
 = func_bhop: "A brush entity that teleports the player if they stand on it for too long or land too many times."
 	[
+	spawnflags(flags) =
+		[
+		1: "Reset landing counter when this is activated" : 1
+		2: "Reset landing counter when the player lands on something that isn't a func_bhop" : 1
+		4: "Reset landing counter when the player lands on anything else" : 0
+		]
 	]
