@@ -1,0 +1,36 @@
+@SolidClass base(BaseEntityBrush, EnableDisable) 
+	appliesto(P2CE)
+= func_element_barrier: "A customizable barrier which can block and modify Portal test elements."
+	[
+	startdisabled(boolean) : "Start Disabled" : 0 : "Whether the barrier starts inactive."
+	SetPermeable(boolean) : "Permeable" : 0 : "Determines whether the barrier should be considered a solid wall, or a permeable field. " +
+		"For solid walls, funnels slow down players to a stop near the end of the beam."
+	SetFaceCollide(boolean) : "Face Collide": 0 : "If set, this barrier will block beams only through certain faces. " +
+		"Use tools/toolselementbarrier_allow and _block on the faces."
+	filtername(filterclass) : "Filter Name" : : "If specified, this filter is tested against the source emitter entity. " +
+		"Allow means 'Allow to Block' for this entity."
+
+	SetBlocksLaser(boolean) : "Block Lasers" : 0 : "If set, this blocks lasers which pass filters."
+	SetBlocksBridge(boolean) : "Block Light Bridges" : 0 : "If set, this blocks light bridges which pass filters."
+
+	FunnelMode[engine](integer) : "Funnel Mode"
+	FunnelMode(choices): "Excursion Funnel Mode" : 0 : "How this blocks excursion funnels which pass filters." =
+	[
+		0: "Ignore Funnels"
+		1: "Block All Funnels"
+		2: "Block Forward Funnels"
+		3: "Block Reversed Funnels"
+	]
+
+	// Inputs
+	input Disable(void) : "Disable the barrier."
+	input Enable(void) : "Enable the barrier."
+	input Toggle(void) : "Toggle the barrier on/off."
+	input SetFilter(target_destination) : "Change the filter entity used, or disable it if the parameter is blank."
+
+	input SetPermeable(boolean) : "Set whether the barrier is permeable."
+	input SetFaceCollide(boolean) : "Set whether per-face collision is used."
+	input SetBlocksLaser(boolean) : "Set whether the barrier blocks lasers."
+	input SetBlocksBridge(boolean) : "Set whether the barrier blocks Light Bridges."
+	input SetFunnelMode(string) : "Set how the barrier blocks Excursion Funnels. Allowed values: all/1, ignore/0, forward/blue, reverse/reversed/orange."
+	]

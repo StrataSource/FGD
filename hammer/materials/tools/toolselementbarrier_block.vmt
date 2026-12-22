@@ -1,0 +1,13 @@
+UnlitGeneric
+{
+$basetexture "tools/toolselementblocker_block"
+
+$translucent 1
+$alpha 0.5
+
+%compiletrigger 1
+
+// func_element_blocker allows beams through non-portalable surfaces,
+// blocks for portalable.
+%noportal 0
+}
