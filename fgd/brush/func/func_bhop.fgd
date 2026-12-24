@@ -3,6 +3,21 @@
 	line(255 255 0, targetname, target)
 = func_bhop: "A brush entity that teleports the player if they stand on it for too long or land too many times."
 	[
+	solidity[engine](integer) : "Solidity" : 0
+	solidity(choices) : "Solidity" : 0 : "How the solidity changes." =
+		[
+		0: "Toggle with Enable/Disable"
+		1: "Never Solid"
+		2: "Always Solid"
+		]
+
+	solidbsp[engine](boolean) : "Solid Type" : 1
+	solidbsp(choices) : "Solid Type" : 1 : "How to calculate collisions. BSP is more rudimentary but allows more stable collision with players." =
+		[
+		0: "VPhysics"
+		1: "BSP"
+		]
+
 	spawnflags(flags) =
 		[
 		1: "Reset landing counter when this is activated" : 1
